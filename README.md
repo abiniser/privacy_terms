@@ -1,11 +1,16 @@
-# نشر سياسة خصوصية تي بايلوت على Vercel
+# نشر سياسة الخصوصية وشروط استخدام تي بايلوت على Vercel
 
-تتكوّن الصفحة من ملف `index.html`. افتحه مباشرة في المتصفح للمعاينة. رابط النشر المخصص للتطبيق هو `https://privacy.tpilot.io/`.
+يحتوي المشروع على صفحتين ثابتتين، ويمكن فتح كل ملف HTML في المتصفح للمعاينة.
+
+| الصفحة | الملف | الرابط بعد النشر |
+| --- | --- | --- |
+| سياسة الخصوصية | `index.html` | `https://privacy.tpilot.io/` |
+| شروط الاستخدام | `terms/index.html` | `https://privacy.tpilot.io/terms/` |
 
 ## ١ اعتماد النسخة
 
 1. افتح `index.html` وابحث عن الحقلين المظللين. استبدل **بيان النقل المعتمد أو رابطه** و**جدول الاحتفاظ المعتمد أو رابطه** بالنص أو الرابط المعتمد لكل منهما.
-2. بعد اعتماد النص، حدّث سطر «نسخة للمراجعة» إلى تاريخ السريان الفعلي بصيغة «تاريخ السريان · …».
+2. بعد اعتماد النص، حدّث سطر «نسخة للمراجعة» في كل صفحة إلى تاريخ السريان الفعلي بصيغة «تاريخ السريان · …».
 
 ## ٢ نشر الصفحة على Vercel
 
@@ -43,21 +48,23 @@
    ```powershell
    Resolve-DnsName privacy.tpilot.io -Type CNAME
    curl.exe -fsSI https://privacy.tpilot.io/
+   curl.exe -fsSI https://privacy.tpilot.io/terms/
    ```
 
-5. افتح الصفحة في نافذة خاصة وعلى الهاتف. إذا طلبت تسجيل الدخول، راجع **Settings → Deployment Protection** في مشروع الصفحة وحدد نطاق الحماية بحيث تكون صفحة الإنتاج متاحة للزائر. [إعدادات حماية النشر في Vercel](https://vercel.com/docs/deployment-protection)
+5. افتح الصفحتين في نافذة خاصة وعلى الهاتف. إذا طُلب تسجيل الدخول، راجع **Settings → Deployment Protection** وحدد نطاق الحماية بحيث تكون صفحتا الإنتاج متاحتين للزائر. [إعدادات حماية النشر في Vercel](https://vercel.com/docs/deployment-protection)
 
 ## ٤ إضافة الرابط في تطبيق تي بايلوت
 
-1. في مستودع الجوال، افتح `src/shared/config/env.ts` وعدّل قيمة `privacyUrl`.
+1. في مستودع الجوال، افتح `src/shared/config/env.ts` وحدّث كلا الرابطين.
 
    ```ts
    privacyUrl: 'https://privacy.tpilot.io/' as string | null,
+   termsUrl: 'https://privacy.tpilot.io/terms/' as string | null,
    ```
 
-   شاشة إنشاء الحساب في النسخة التي راجعناها تمرّر هذه القيمة بالفعل إلى رابط الخصوصية، وتفتحه عبر `Linking.openURL`.
+   شاشة إنشاء الحساب في النسخة التي راجعناها تستخدم القيمتين لفتح الوثيقتين عبر `Linking.openURL`.
 
-2. لربط صفحة **الإعدادات ← سياسة الخصوصية** أيضًا، افتح `src/features/settings/screens/SettingsScreen/SettingsScreen.tsx`. استورد `Linking` من `react-native` و`env` من `@/shared/config/env` إن لم يكونا مستوردين. استبدل معالج الضغط في صف الخصوصية الذي يتجه إلى `/legal/privacy` بهذا المعالج. [توثيق فتح الروابط في Expo SDK 58](https://docs.expo.dev/versions/v58.0.0/sdk/linking/)
+2. لربط صفّي **سياسة الخصوصية** و**شروط الاستخدام** في الإعدادات، افتح `src/features/settings/screens/SettingsScreen/SettingsScreen.tsx`. استورد `Linking` من `react-native` و`env` من `@/shared/config/env` إن لم يكونا مستوردين. استخدم المعالج التالي لصف الخصوصية، واستعمل `env.termsUrl` في صف الشروط. [توثيق فتح الروابط في Expo SDK 58](https://docs.expo.dev/versions/v58.0.0/sdk/linking/)
 
    ```tsx
    onPress={() => {
@@ -65,4 +72,4 @@
    }}
    ```
 
-3. إذا كان اختبار `src/test/config/env.test.ts` يتوقع أن القيمة `null`، حدّث توقعه للرابط الجديد. جرّب الرابط من شاشة إنشاء الحساب قبل تسجيل الدخول، ثم من الإعدادات بعد الدخول، على Android وiOS قبل إصدار التحديث.
+3. إذا كان اختبار `src/test/config/env.test.ts` يتوقع قيمة `null` للرابطين، حدّث توقعاته. جرّب الرابطين من شاشة إنشاء الحساب قبل تسجيل الدخول، ثم من الإعدادات بعد الدخول، على Android وiOS قبل إصدار التحديث.
